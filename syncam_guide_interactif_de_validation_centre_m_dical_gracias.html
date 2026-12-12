@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SynCAM — Guide Interactif de Validation | Centre Médical GRACIAS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tab-active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .print-break { page-break-inside: avoid; }
+    }
+    /* Custom range slider */
+    input[type=range] {
+      accent-color: #0D9488;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+      <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+      <span id="toast-msg" class="text-sm font-medium">Action enregistrée</span>
+    </div>
+  </div>
+
+  <!-- Top Executive Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg">
+          S
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Centre Médical GRACIAS</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-xs text-slate-400">Synthèse Exécutive SynCAM</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
+            Guide Interactif de Validation & Décisions
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 self-start sm:self-auto no-print">
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2 flex items-center gap-3">
+          <div>
+            <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Progression de revue</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <div class="w-24 h-2 bg-slate-700 rounded-full overflow-hidden">
+                <div id="header-progress-bar" class="h-full bg-teal-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <span id="header-progress-text" class="text-xs font-bold text-teal-300">0 / 22</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="switchTab('export')" class="bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Compte-Rendu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Personalized Executive Welcome Banner -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 card-shadow relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-teal-50 rounded-full -mr-20 -mt-20 opacity-60 pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold">
+            <span>Note d'orientation à l'attention de la Direction</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+            Bonjour Mme Mbienda Ngoupeyou epse Thiam Huguette Sireille,
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Plutôt que de relire deux longs documents techniques, cet espace rassemble en <strong class="text-slate-900">langage clair</strong> l'essentiel des questionnaires du <strong class="text-slate-800">4 décembre 2026</strong> (Décisions de Direction) et du <strong class="text-slate-800">10 décembre 2026</strong> (Volet Comptable et Financier).
+          </p>
+          <p class="text-xs sm:text-sm text-slate-500">
+            <strong class="text-slate-700">Votre objectif en 5 minutes :</strong> repérer les quelques contradictions entre vos réponses et les règles comptables, tester le simulateur de remboursement, et annoter directement vos confirmations ou demandes de clarification pour le comptable.
+          </p>
+        </div>
+
+        <!-- KPI Summary Grid -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-slate-900">9</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Décisions<br/>Direction (BD)</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-amber-700">12</div>
+            <div class="text-xs font-medium text-amber-800 mt-0.5">Points clés à<br/>clarifier</div>
+          </div>
+          <div class="bg-teal-50 border border-teal-200/80 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-teal-700">13</div>
+            <div class="text-xs font-medium text-teal-800 mt-0.5">Modules<br/>Comptables (A–M)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2 bg-slate-200/60 p-1.5 rounded-2xl border border-slate-200/80 no-print" role="tablist">
+      <button id="tab-btn-overview" onclick="switchTab('overview')" class="tab-active flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2">
+        <span>1. Vue d'Ensemble & Alertes</span>
+      </button>
+      <button id="tab-btn-bd" onclick="switchTab('bd')" class="tab-inactive flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2">
+        <span>2. Décisions Direction (BD-1 à BD-9)</span>
+      </button>
+      <button id="tab-btn-compta" onclick="switchTab('compta')" class="tab-inactive flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2">
+        <span>3. Volet Comptable (A–M) & Simulateur</span>
+      </button>
+      <button id="tab-btn-export" onclick="switchTab('export')" class="tab-inactive flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2">
+        <span>4. Dictionnaire & Export Final</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: VUE D'ENSEMBLE & ALERTES CLÉS                      -->
+    <!-- ========================================================= -->
+    <div id="view-overview" class="space-y-6">
+
+      <!-- Important Traceability Notice -->
+      <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="text-sm text-blue-950 space-y-1">
+          <h3 class="font-bold">Point important sur la traçabilité des réponses reçues</h3>
+          <p class="text-blue-900/90 leading-relaxed">
+            Dans le fichier du questionnaire comptable reçu le 10/12/2026, le nom enregistré est <strong>« Mbienda Ngoupeyou epse Thiam Huguette Sireille (Directrice) »</strong>. Cette soumission n'est donc pas encore une validation signée par le comptable : vos réponses éclairent parfaitement la Direction, mais <strong>les traitements techniques et le référentiel comptable (ex. SYSCOHADA) devront être confirmés par le comptable du Centre</strong>. Une réponse vide n'est jamais considérée comme une approbation automatique.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Big Executive Pillars -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Pillar 1: Already Aligned -->
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 sm:p-6 card-shadow flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Déjà clair & solide
+              </span>
+              <span class="text-xs font-semibold text-slate-400">Acquis</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Ce qui est déjà bien aligné pour SynCAM</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span><strong>Paiements annulés bloqués (BD-2) :</strong> Aucun nouvel encaissement possible sur un paiement déjà annulé.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span><strong>Registre unique des reçus (BD-6) :</strong> Numérotation centralisée sans doublons et conservation des anciens codes.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span><strong>Protection anti-doublon réseau (BD-8) :</strong> Clé d'idempotence obligatoire lors des vérifications.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span><strong>Devise & Contrôles quotidiens (H1, K3) :</strong> Rapports en <strong>XAF (FCFA)</strong>, rapprochement et contrôles quotidiens, formule de calcul C2 validée.</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="switchTab('bd')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">
+            Voir les 9 décisions Direction →
+          </button>
+        </div>
+
+        <!-- Pillar 2: Red Flags / Contradictions -->
+        <div class="bg-white rounded-2xl border border-amber-300 p-5 sm:p-6 card-shadow flex flex-col justify-between ring-2 ring-amber-500/10">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                Priorité de décision
+              </span>
+              <span class="text-xs font-semibold text-amber-700">Attention</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Contradictions & zones floues à trancher</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-600 font-bold mt-0.5">!</span>
+                <span><strong>Qui peut annuler ? (BD-1) :</strong> Le choix principal dit <em>Directrice + Comptable</em>, mais la note ajoute la <em>caissière</em> sans motif obligatoire.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-600 font-bold mt-0.5">!</span>
+                <span><strong>Contradiction D1 vs D3 / K1 :</strong> D1 demande d'annuler par écriture inverse en gardant l'original, mais D3 propose de <em>modifier directement</em> l'écriture validée.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-600 font-bold mt-0.5">!</span>
+                <span><strong>Assurances & Frais (D2, F6, H3) :</strong> Ne pas « supprimer » des comptes les demandes d'assurance (D2) et vérifier si les frais bancaires peuvent être déduits du patient (H3).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-600 font-bold mt-0.5">!</span>
+                <span><strong>Statut PAID & Conservation (BD-4, K2) :</strong> Un transfert de dette au patient n'est pas encore de l'argent en caisse ; la durée de 2 ans (K2) doit être vérifiée légalement.</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="switchTab('compta')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition shadow-sm">
+            Examiner les points à clarifier →
+          </button>
+        </div>
+
+        <!-- Pillar 3: Bank Clarification -->
+        <div class="bg-white rounded-2xl border border-teal-200/80 p-5 sm:p-6 card-shadow flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">
+                Clarification rassurante
+              </span>
+              <span class="text-xs font-semibold text-slate-400">Section 6</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Pas besoin d'intégration bancaire automatique</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Les questions sur les virements, preuves, transferts incertains et rapprochements (sections G et I) <strong>ne signifient pas que SynCAM va se connecter automatiquement aux comptes bancaires du Centre</strong> ni initier des virements tout seul.
+            </p>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
+              <div class="font-bold text-slate-900">Comment cela fonctionnera concrètement :</div>
+              <p>1. Le personnel saisit la référence du virement dans SynCAM.</p>
+              <p>2. Une personne autorisée vérifie le relevé ou l'avis de débit bancaire et valide le statut manuellement.</p>
+              <p class="text-slate-500 italic pt-1">Une connexion bancaire automatique serait un projet séparé avec banque partenaire, coûts et validation juridique.</p>
+            </div>
+          </div>
+          <button onclick="switchTab('compta'); setComptaFilter('all');" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            Tester le simulateur de calcul →
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed 7-Point Comparison / Contradiction Matrix -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Synthèse des 7 Arbitrages Prioritaires avant Développement</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Voici les points exacts où une précision de la Direction ou du Comptable évitera des erreurs dans le logiciel.</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-slate-100 text-slate-700 self-start">Direction + Comptable</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Item 1 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">1. BD-1 • Annulation de paiement</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Direction</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">Rôle de la caissière & sens du mot « réajuster »</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Confirmer si la caissière est réellement autorisée à annuler un paiement (alors que le choix principal limite ce droit à la Directrice et au comptable), rendre le motif obligatoire et confirmer que l'écriture originale reste toujours visible.
+            </p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">2. D1 vs D3 & E3 • Correction d'écritures</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800">Comptable</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">Contradiction directe sur la modification d'un historique</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              D1 et K1 exigent une contrepassation (écriture inverse traçable), tandis que D3 et E3 proposent de modifier directement l'écriture ou le solde initial. Il faut une règle unique interdisant d'écraser le passé.
+            </p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">3. BD-3 • Décisions officielles assureurs</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Direction</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">Séparer Saisie, Vérification et Validation financière</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              La réception/secrétaire peut saisir la lettre officielle de l'assureur (justificatif obligatoire), mais qui vérifie la pièce et qui valide l'impact financier sur le compte du patient ?
+            </p>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">4. BD-4 • Définition du statut PAID</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Direction + Comptable</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">Ne pas confondre transfert de dette et encaissement réel</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Si la part d'un assureur est transférée au patient, le dossier n'est encaissé (PAID) que lorsque le nouveau débiteur a réellement payé — et non au moment du simple transfert.
+            </p>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">5. D2 & F6 • Opérations assureurs</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800">Comptable</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">Interdiction de « supprimer des comptes » sans trace</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              D2 propose de supprimer des comptes les montants liés aux demandes d'assurance annulées, et F6 de réduire directement le montant initial lors d'une restitution. Préférer un reclassement ou une écriture de retour distincte.
+            </p>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">6. H3 • Frais bancaires sur remboursement</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800">Comptable / Juridique</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">Déduction des frais bancaires au patient</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              La réponse H3 propose de déduire les frais bancaires du remboursement dû au patient. Le comptable doit vérifier si cela est légalement et contractuellement autorisé ou si le Centre doit les supporter.
+            </p>
+          </div>
+
+          <!-- Item 7 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 md:col-span-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">7. A1, BD-5, BD-7 & K2 • Référentiel, Inventaire & Durée d'archivage</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800">Direction + Comptable</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">Compléter les champs manquants et vérifier les délais légaux</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>A1 :</strong> Préciser le référentiel comptable applicable (ex. SYSCOHADA) en complément des registres papier actuels. <strong>BD-5 :</strong> Joindre le texte détaillé de la procédure d'inventaire (option A). <strong>BD-7 & K2 :</strong> La proposition de 2 ans de conservation doit être validée selon les obligations légales, fiscales et comptables en vigueur.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: DÉCISIONS DE LA DIRECTION (BD-1 À BD-9)            -->
+    <!-- ========================================================= -->
+    <div id="view-bd" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Les 9 Blocs de Décision de la Direction (BD-1 à BD-9)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Cliquez sur <strong>« Je confirme »</strong> ou <strong>« À clarifier »</strong> sur chaque carte pour enregistrer votre position dans le compte-rendu final.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button onclick="filterBD('all')" id="bd-filter-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">Toutes (9)</button>
+          <button onclick="filterBD('clarify')" id="bd-filter-clarify" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Points à clarifier (6)</button>
+          <button onclick="filterBD('aligned')" id="bd-filter-aligned" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Déjà alignées (3)</button>
+        </div>
+      </div>
+
+      <div id="bd-cards-container" class="space-y-4"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: VOLET COMPTABLE (A-M) & SIMULATEUR                 -->
+    <!-- ========================================================= -->
+    <div id="view-compta" class="hidden space-y-6">
+
+      <!-- Interactive Refund Availability Simulator -->
+      <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950 text-white rounded-2xl p-5 sm:p-7 shadow-xl border border-slate-800">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold border border-teal-500/30 mb-2">
+              Simulateur Interactif • Formule C2 & Cas Pratiques (Section 4 & L)
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Calcul du Montant Disponible pour Remboursement</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Testez comment SynCAM protège la trésorerie du Centre en soustrayant les montants déjà payés <strong>et</strong> les montants réservés en cours.
+            </p>
+          </div>
+          <!-- Presets from Document -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applySimulatorPreset('doc')" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition">
+              Exemple Section 4 (50 000)
+            </button>
+            <button onclick="applySimulatorPreset('L1')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">
+              Cas L1 (70 000)
+            </button>
+            <button onclick="applySimulatorPreset('L2')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">
+              Cas L2 Virement incertain (40 000)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
+          <!-- Inputs -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 space-y-2">
+              <div class="flex justify-between text-xs sm:text-sm">
+                <label for="sim-paid" class="font-medium text-slate-300">Montant initial payé par le patient (informatif)</label>
+                <span id="sim-paid-val" class="font-bold text-white">150 000 FCFA</span>
+              </div>
+              <input id="sim-paid" type="range" min="0" max="500000" step="5000" value="150000" oninput="updateSimulator()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 space-y-2">
+              <div class="flex justify-between text-xs sm:text-sm">
+                <label for="sim-right" class="font-medium text-teal-300">1. Droit au remboursement validé (Plafond)</label>
+                <span id="sim-right-val" class="font-bold text-teal-300">100 000 FCFA</span>
+              </div>
+              <input id="sim-right" type="range" min="0" max="500000" step="5000" value="100000" oninput="updateSimulator()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 space-y-2">
+                <div class="flex justify-between text-xs">
+                  <label for="sim-done" class="font-medium text-emerald-300">2. Déjà remboursé confirmé (−)</label>
+                  <span id="sim-done-val" class="font-bold text-emerald-300">30 000 FCFA</span>
+                </div>
+                <input id="sim-done" type="range" min="0" max="300000" step="5000" value="30000" oninput="updateSimulator()" class="w-full cursor-pointer" />
+              </div>
+
+              <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 space-y-2">
+                <div class="flex justify-between text-xs">
+                  <label for="sim-reserved" class="font-medium text-amber-300">3. Réservé / Virement incertain (−)</label>
+                  <span id="sim-reserved-val" class="font-bold text-amber-300">20 000 FCFA</span>
+                </div>
+                <input id="sim-reserved" type="range" min="0" max="300000" step="5000" value="20000" oninput="updateSimulator()" class="w-full cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Card -->
+          <div class="lg:col-span-5 bg-slate-950/80 border border-slate-700 rounded-2xl p-5 space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Résultat du calcul SynCAM</div>
+            <div class="flex items-baseline justify-between border-b border-slate-800 pb-3">
+              <span class="text-sm text-slate-300">Solde encore disponible :</span>
+              <span id="sim-available" class="text-2xl sm:text-3xl font-extrabold text-teal-400">50 000 FCFA</span>
+            </div>
+
+            <!-- Stacked Visual Bar -->
+            <div class="space-y-1.5">
+              <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden flex">
+                <div id="bar-done" class="bg-emerald-500 h-full transition-all duration-300" style="width: 30%" title="Déjà remboursé"></div>
+                <div id="bar-reserved" class="bg-amber-400 h-full transition-all duration-300" style="width: 20%" title="Réservé"></div>
+                <div id="bar-avail" class="bg-teal-400 h-full transition-all duration-300" style="width: 50%" title="Disponible"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Payé</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Réservé</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-teal-400"></span> Disponible</span>
+              </div>
+            </div>
+
+            <p id="sim-explanation" class="text-xs text-slate-300 leading-relaxed bg-slate-900 p-3 rounded-xl border border-slate-800">
+              Formule : 100 000 − 30 000 − 20 000 = <strong>50 000 FCFA</strong>. Les 20 000 FCFA réservés restent bloqués en contrôle interne pour éviter de promettre deux fois la même somme, sans être encore un décaissement comptable.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter & Search Bar for Sections A to M -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 card-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setComptaFilter('all')" id="c-filter-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">
+            Toutes les sections (13)
+          </button>
+          <button onclick="setComptaFilter('accountant')" id="c-filter-accountant" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+            À confirmer par le comptable (7)
+          </button>
+          <button onclick="setComptaFilter('ok')" id="c-filter-ok" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            Pratiques alignées (6)
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input type="text" id="compta-search" oninput="renderComptaSections()" placeholder="Rechercher (ex: SYSCOHADA, XAF, rejet...)" class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Sections A-M Cards -->
+      <div id="compta-cards-container" class="space-y-4"></div>
+
+      <!-- Section 7 Checklist: Questions to ask during validation meeting -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">6 Questions réflexes à poser lors de la réunion de validation (Section 7)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+            <strong class="text-teal-700 block mb-1">1. Réalité vs Souhait</strong>
+            Cette réponse décrit-elle la procédure réellement utilisée aujourd'hui au Centre, ou une nouvelle procédure souhaitée ?
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+            <strong class="text-teal-700 block mb-1">2. Séparation des rôles</strong>
+            Qui réalise l'opération, qui la vérifie et qui l'autorise ?
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+            <strong class="text-teal-700 block mb-1">3. Pièce justificative</strong>
+            Quelle pièce permet de prouver que l'argent a réellement été reçu ou envoyé ?
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+            <strong class="text-teal-700 block mb-1">4. Incertitude bancaire</strong>
+            Que doit faire le Centre si la banque ne confirme pas immédiatement le résultat d'un virement ?
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+            <strong class="text-teal-700 block mb-1">5. Conformité comptable</strong>
+            La règle proposée est-elle conforme au référentiel comptable et aux obligations légales applicables ?
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+            <strong class="text-teal-700 block mb-1">6. Signataire compétent</strong>
+            La réponse doit-elle être confirmée par le comptable, la Directrice, l'assureur, la banque ou un conseil juridique ?
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: PETIT DICTIONNAIRE & EXPORT FINAL                  -->
+    <!-- ========================================================= -->
+    <div id="view-export" class="hidden space-y-6">
+
+      <!-- Export & Summary Panel -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Compte-Rendu Interactif de la Direction</h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Toutes vos confirmations et remarques saisies dans les onglets 2 et 3 sont rassemblées automatiquement ci-dessous.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 no-print">
+            <button onclick="copySummaryToClipboard()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              <span>Copier le texte</span>
+            </button>
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>Imprimer / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <textarea id="export-preview-box" rows="11" readonly class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-mono text-slate-800 leading-relaxed focus:outline-none"></textarea>
+      </section>
+
+      <!-- Glossary Section (10 Essential Terms) -->
+      <section class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Petit Dictionnaire des 10 Termes Essentiels</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Définitions simples et exemples chiffrés pour aligner le vocabulaire entre la Direction, le comptable et le développeur.</p>
+          </div>
+          <input type="text" id="glossary-search" oninput="renderGlossary()" placeholder="Filtrer un terme..." class="w-full sm:w-64 px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+
+        <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400 border-t border-slate-200/70 mt-8">
+    SynCAM — Synthèse Exécutive Interactive pour le Centre Médical GRACIAS • Ce guide facilite la prise de décision et ne remplace pas la validation formelle du Cahier des charges ni l'avis du comptable.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA: 9 BUSINESS DECISIONS (BD-1 to BD-9)
+    // =========================================================================
+    const bdData = [
+      {
+        id: 'BD-1',
+        title: "Annulation d'un paiement",
+        statusType: 'clarify',
+        statusLabel: 'À clarifier (Rôle caissière & « réajuster »)',
+        originalQuestion: "Quelle règle souhaitez-vous appliquer pour l'annulation des paiements ? Qui peut annuler ? Une justification est-elle obligatoire ? Un paiement annulé peut-il être réactivé ? Que devient l'historique des versements et le montant éventuellement attendu de l'assureur ?",
+        plainMeaning: "Définir comment corriger un paiement enregistré à tort ou annulé, tout en distinguant l'annulation elle-même, l'argent réellement encaissé en caisse et les sommes attendues de l'assureur.",
+        example: "Une facture est enregistrée à 80 000 FCFA. Le patient verse 20 000 FCFA et reçoit un reçu. On découvre ensuite que la facture doit être annulée : SynCAM doit garder la trace des 20 000 FCFA et empêcher la réutilisation du paiement annulé.",
+        whyItMatters: "Une mauvaise règle peut faire disparaître un encaissement réel, permettre un encaissement indu, fausser les soldes patient/assureur ou détruire la piste d'audit.",
+        recordedResponse: "Option C (04/12/2026) : Directrice et responsable financier/comptable autorisés, mais la précision ajoute aussi la caissière. Justification non obligatoire ; réactivation refusée ; historique et montant à « réajuster ».",
+        clarificationNote: "Confirmer explicitement si la caissière peut annuler un paiement, rendre le motif obligatoire et préciser que l'original reste toujours visible (sans effacement)."
+      },
+      {
+        id: 'BD-2',
+        title: "Nouvel encaissement sur un paiement annulé",
+        statusType: 'aligned',
+        statusLabel: 'Aligné & clair',
+        originalQuestion: "Quelle règle souhaitez-vous appliquer lorsqu'un paiement a été annulé ?",
+        plainMeaning: "Vérifier si SynCAM doit bloquer tout nouveau versement sur un paiement déjà annulé.",
+        example: "Un paiement de 50 000 FCFA est annulé. Le patient revient et la réception tente d'ajouter 10 000 FCFA dessus : le système bloque et exige une nouvelle facture ou un nouveau dossier financier valide.",
+        whyItMatters: "Évite que des reçus soient rattachés à une opération invalide et garantit la cohérence des comptes.",
+        recordedResponse: "Aucun nouvel encaissement ne doit être accepté sur un paiement annulé. (Champs conditionnels vides, sans changer la règle principale.)",
+        clarificationNote: null
+      },
+      {
+        id: 'BD-3',
+        title: "Enregistrement d'une décision officielle de l'assureur",
+        statusType: 'clarify',
+        statusLabel: 'À clarifier (Qui saisit vs vérifie vs valide)',
+        originalQuestion: "Qui doit être autorisé à enregistrer une décision officielle de l'assureur ? Un document ou une preuve de l'assureur est-il obligatoire ?",
+        plainMeaning: "Définir qui saisit dans SynCAM une acceptation, un paiement partiel ou un rejet d'assurance, et quelle pièce justificative doit être archivée.",
+        example: "L'assureur refuse 15 000 FCFA sur une facture et envoie une lettre officielle. La réception saisit la décision avec la lettre, mais une vérification est requise avant d'imputer ces 15 000 FCFA au patient.",
+        whyItMatters: "Une décision mal saisie peut créer une fausse dette patient ou fausser la créance assureur.",
+        recordedResponse: "Personnel de réception autorisé après réception d'un justificatif officiel (obligatoire). Observations : secrétaire médicale, Directrice et responsable financier.",
+        clarificationNote: "Distinguer clairement : qui saisit l'information, qui contrôle la pièce justificative et qui valide les conséquences financières sur le compte du patient."
+      },
+      {
+        id: 'BD-4',
+        title: "Signification du statut PAID",
+        statusType: 'clarify',
+        statusLabel: 'À préciser (Transfert ≠ encaissement)',
+        originalQuestion: "Quelle définition du statut PAID validez-vous ?",
+        plainMeaning: "PAID signifie que le dossier financier est entièrement réglé selon les règles autorisées. Il ne faut pas confondre un transfert de responsabilité financière avec une entrée réelle d'argent en caisse.",
+        example: "La part patient est payée, et la part assureur impayée est transférée officiellement au patient : le dossier n'est véritablement encaissé (PAID) que lorsque le patient a effectivement réglé cette part.",
+        whyItMatters: "Le statut PAID pilote les rapports financiers : une définition trop large ferait apparaître comme encaissé un argent qui n'est pas encore entré.",
+        recordedResponse: "Option B : PAID signifie que le dossier financier est entièrement réglé ou transféré selon les procédures autorisées.",
+        clarificationNote: "Préciser que le transfert de dette au patient ne signifie pas à lui seul que l'argent est encaissé en caisse ou en banque."
+      },
+      {
+        id: 'BD-5',
+        title: "Procédure de session d'inventaire",
+        statusType: 'clarify',
+        statusLabel: 'À compléter (Texte de procédure)',
+        originalQuestion: "Quelle procédure souhaitez-vous appliquer pour la session d'inventaire ?",
+        plainMeaning: "Encadrer le comptage physique des stocks (pharmacie/consommables) lorsque des sorties de stock continuent pendant le comptage.",
+        example: "Le pharmacien commence à compter 100 boîtes ; pendant le comptage, 5 boîtes sont dispensées. Le système doit geler ou tenir compte des mouvements pour éviter de faux écarts.",
+        whyItMatters: "Sans règle stable, SynCAM signalerait de faux écarts d'inventaire ou écraserait des mouvements réels.",
+        recordedResponse: "Option A (approbation de la procédure de session d'inventaire).",
+        clarificationNote: "Le détail de la procédure A n'étant pas reproduit dans l'export CSV, relire et joindre son texte exact avant mise en œuvre."
+      },
+      {
+        id: 'BD-6',
+        title: "Registre centralisé des codes de reçus",
+        statusType: 'aligned',
+        statusLabel: 'Aligné & clair',
+        originalQuestion: "Approuvez-vous un registre centralisé des codes de reçus ? Quelle règle appliquer aux anciens reçus ?",
+        plainMeaning: "Disposer d'une numérotation unique empêchant deux postes d'attribuer le même numéro de reçu, tout en conservant le lien avec les anciens reçus papier.",
+        example: "Deux postes de réception créent un reçu au même instant : SynCAM attribue deux numéros distincts et garde tous les anciens numéros consultables sans modification.",
+        whyItMatters: "Protège la traçabilité des encaissements et simplifie les contrôles de caisse.",
+        recordedResponse: "Registre centralisé approuvé ; anciens codes conservés sans modification.",
+        clarificationNote: null
+      },
+      {
+        id: 'BD-7',
+        title: "Conservation des journaux d'audit",
+        statusType: 'clarify',
+        statusLabel: 'À vérifier (Durée légale)',
+        originalQuestion: "Quelle politique de conservation souhaitez-vous appliquer pour les journaux d'audit ?",
+        plainMeaning: "Conserver et protéger l'historique complet de toutes les actions sensibles (utilisateur, date, opération, ancienne et nouvelle valeur).",
+        example: "Si le montant d'une facture est corrigé, le journal permet de voir qui a fait l'action, quand, pourquoi et quelle était la valeur initiale.",
+        whyItMatters: "Indispensable pour expliquer un écart de caisse ou une action non autorisée plusieurs mois après.",
+        recordedResponse: "Option A : conserver intégralement les informations dans les journaux d'audit.",
+        clarificationNote: "Fixer la durée exacte de conservation après vérification des obligations légales et réglementaires applicables au Cameroun."
+      },
+      {
+        id: 'BD-8',
+        title: "Clé d'idempotence pour une vérification",
+        statusType: 'aligned',
+        statusLabel: 'Aligné & clair',
+        originalQuestion: "Quelle règle appliquer pour protéger une opération de vérification ?",
+        plainMeaning: "Attribuer un identifiant technique unique à chaque requête de vérification pour éviter qu'un double clic ou un ralentissement réseau ne crée deux opérations identiques.",
+        example: "La connexion internet ralentit et l'agent clique deux fois sur « Vérifier » : SynCAM reconnaît la même demande et ne la traite qu'une seule fois.",
+        whyItMatters: "Élimine les doubles traitements liés aux coupures ou lenteurs réseau.",
+        recordedResponse: "Une clé d'idempotence doit obligatoirement être fournie pour chaque opération de vérification.",
+        clarificationNote: null
+      },
+      {
+        id: 'BD-9',
+        title: "Accès aux journaux d'audit",
+        statusType: 'clarify',
+        statusLabel: 'À confirmer (Accès exclusifs)',
+        originalQuestion: "Qui doit pouvoir consulter les journaux d'audit ? Si une interface est approuvée, quels utilisateurs y auront accès ?",
+        plainMeaning: "Distinguer les agents dont les actions sont enregistrées (ex. réceptionniste) des responsables autorisés à consulter l'historique global.",
+        example: "Un réceptionniste enregistre un paiement (son action est tracée), mais il n'a pas accès à l'écran de consultation de tous les journaux financiers ou médicaux.",
+        whyItMatters: "Protège la confidentialité des données financières et médicales contre les consultations non autorisées.",
+        recordedResponse: "Directrice et responsable financier/comptable autorisés à consulter les journaux.",
+        clarificationNote: "Confirmer qu'aucun autre rôle n'y a accès et vérifier s'il faut séparer les journaux financiers des journaux médicaux."
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 13 ACCOUNTING & FINANCIAL SECTIONS (A to M)
+    // =========================================================================
+    const comptaData = [
+      {
+        code: 'A',
+        title: "Organisation comptable actuelle",
+        needsAccountant: true,
+        badge: "À confirmer par le comptable (A1 vide)",
+        questions: "A1 : Référentiel comptable (ex. SYSCOHADA) • A2 : Mode d'enregistrement actuel • A3 : Vérificateur avant validation • A4 : Période de clôture.",
+        explanation: "Permet d'adapter les règles SynCAM au cadre légal du Centre. Il ne faut pas deviner SYSCOHADA par défaut : le comptable doit confirmer le référentiel exact.",
+        recorded: "Enregistrement actuel sur registres papier ; vérification par le comptable ; clôture mensuelle le dernier jour du mois. Champ A1 (référentiel) laissé vide.",
+        accountantAction: "Confirmer le référentiel comptable applicable (ex. SYSCOHADA) et les modalités de passage du papier vers SynCAM."
+      },
+      {
+        code: 'B',
+        title: "Enregistrement des paiements",
+        needsAccountant: false,
+        badge: "Pratique alignée",
+        questions: "B1 : Informations obligatoires par paiement • B2 : Paiement reçu avant création de la visite • B3 : Paiements partiels • B4 : Trop-perçu patient.",
+        explanation: "Chaque versement reste identifiable. Un paiement reçu avant l'ouverture de la visite peut être enregistré immédiatement puis rattaché à la visite dès sa création.",
+        recorded: "Conservation complète (identité patient, n° unique, date/heure, montant, mode, devise, reçu, agent, justificatif) ; rattachement ultérieur autorisé ; paiements partiels séparés ; trop-perçu traité comme potentiellement remboursable après vérification du droit.",
+        accountantAction: null
+      },
+      {
+        code: 'C',
+        title: "Remboursements aux patients",
+        needsAccountant: false,
+        badge: "Formule C2 validée",
+        questions: "C1 : Éléments du calcul remboursable • C2 : Formule de disponibilité • C3 : Remboursements partiels • C4 : Réservation • C5 : Échec • C6 : Contestation patient.",
+        explanation: "Distinguer ce qui est réellement remboursé de ce qui est seulement approuvé ou réservé. Une tentative échouée ne compte jamais comme payée.",
+        recorded: "Calcul basé sur encaissements, prestations réalisées, frais, remboursements antérieurs et corrections ; formule C2 approuvée ; remboursements partiels distincts ; réservation = contrôle interne ; contestation = enquête sans second virement automatique.",
+        accountantAction: null
+      },
+      {
+        code: 'D',
+        title: "Annulation et correction des écritures",
+        needsAccountant: true,
+        badge: "Contradiction D1 vs D3 à trancher",
+        questions: "D1 : Annulation d'un paiement • D2 : Demandes d'assurance déjà transmises • D3 : Correction d'une écriture validée • D4 : Informations conservées lors d'une correction.",
+        explanation: "Une écriture validée est une preuve historique. En comptabilité, on corrige par une écriture inverse documentée (contrepassation) sans effacer l'original.",
+        recorded: "D1 propose une contrepassation en gardant l'original, MAIS D3 propose de modifier directement l'écriture initiale (contradictoire avec D1 et K1). D2 propose de « supprimer des comptes » les montants liés aux assurances.",
+        accountantAction: "Trancher la contradiction D1/D3 (interdire la modification directe) et préciser comment reclasser D2 sans effacer l'historique."
+      },
+      {
+        code: 'E',
+        title: "Créances assureurs et dettes patients",
+        needsAccountant: true,
+        badge: "Clarification E3 requise",
+        questions: "E1 : Rejet d'assurance → dette patient ? • E2 : Transfert régulier assureur vers patient • E3 : Annulation d'un transfert.",
+        explanation: "Un rejet assureur ne crée pas automatiquement une dette patient (il faut vérifier le contrat et la couverture). Un transfert modifie qui doit payer, sans mouvement de caisse immédiat.",
+        recorded: "E1 : dette patient créée uniquement après vérification des conditions et autorisation. E2 approuvé. E3 propose de modifier directement les soldes initiaux en cas d'annulation.",
+        accountantAction: "Préciser comment annuler un transfert (E3) par une opération inverse traçable plutôt qu'en modifiant les soldes d'origine."
+      },
+      {
+        code: 'F',
+        title: "Encaissements des assureurs",
+        needsAccountant: true,
+        badge: "Confirmation F6 requise",
+        questions: "F1 : Plusieurs demandes sur un paiement • F2 : Paiement global assureur • F3 : Réception non identifiée • F4 : Excédent • F5 : Paiement partiel • F6 : Restitution à l'assureur.",
+        explanation: "Enregistrer exactement la somme reçue, puis la répartir sur preuves. Tout montant non encore identifié reste en compte d'attente sans affectation arbitraire.",
+        recorded: "Réception globale enregistrée avant répartition ; sommes non identifiées ou excédents gardés en attente ; solde partiel maintenu en créance. F6 propose de réduire directement le montant initial lors d'une restitution.",
+        accountantAction: "Confirmer si une restitution à l'assureur (F6) doit être enregistrée comme une opération de retour distincte pour garder la trace de l'encaissement initial."
+      },
+      {
+        code: 'G',
+        title: "Virements et rapprochement bancaire",
+        needsAccountant: true,
+        badge: "Preuves & procédure à confirmer",
+        questions: "G1 : Preuves de réussite • G2 : Transfert incertain • G3 : Anti-doublon • G4 : Fréquence rapprochement • G5 : Écart SynCAM vs Banque.",
+        explanation: "Un simple ordre de virement ne prouve pas que le bénéficiaire a reçu l'argent. En cas de doute bancaire, bloquer toute relance jusqu'à vérification.",
+        recorded: "Preuves : avis de débit, confirmation officielle banque, référence unique et confirmation bénéficiaire ; transfert incertain maintenu en attente sans relance ; rapprochement quotidien ; alerte Directeur et gel des corrections en cas d'écart.",
+        accountantAction: "Confirmer le responsable exact du rapprochement quotidien et la liste définitive des pièces bancaires acceptées comme preuve."
+      },
+      {
+        code: 'H',
+        title: "Devise et frais bancaires",
+        needsAccountant: true,
+        badge: "Point légal/comptable H3",
+        questions: "H1 : Devise principale • H2 : Opérations en devise étrangère • H3 : Imputation des frais bancaires • H4 : Écarts entre autorisé, débité et reçu.",
+        explanation: "Tous les rapports sont consolidés en XAF. Si des frais bancaires créent un écart entre le montant envoyé et le montant reçu, il faut enregistrer l'écart clairement.",
+        recorded: "XAF comme devise principale ; conservation complète des taux/informations en devise étrangère ; H3 propose de déduire les frais bancaires du remboursement patient ; écarts enregistrés séparément.",
+        accountantAction: "Vérifier si la déduction des frais bancaires sur le remboursement patient (H3) est légale et conforme, ou si le Centre doit les supporter."
+      },
+      {
+        code: 'I',
+        title: "Réservations et retours bancaires",
+        needsAccountant: false,
+        badge: "Pratique alignée",
+        questions: "I1 : Suivi séparé des réservations • I2 : Transfert retourné par la banque • I3 : Retour bancaire partiel.",
+        explanation: "Une réservation n'est pas un décaissement. Si la banque rejette ou retourne partiellement un virement, le retour est enregistré comme un événement distinct.",
+        recorded: "Registre distinct des réservations approuvé ; retour bancaire enregistré séparément ; en cas de retour partiel, seul le montant réellement retourné est réintégré.",
+        accountantAction: null
+      },
+      {
+        code: 'J',
+        title: "Rapports financiers",
+        needsAccountant: false,
+        badge: "Pratique alignée",
+        questions: "J1 : Journaux et états utiles • J2 : Distinction des statuts (attendu, approuvé, encaissé, réservé, non affecté...) • J3 : Éviter le double comptage.",
+        explanation: "Offrir à la Direction une vision claire distinguant l'argent réellement encaissé en caisse/banque des sommes simplement promises ou en attente.",
+        recorded: "Journaux complets demandés (paiements, remboursements, transferts en attente, échecs/retours, dettes patients, créances assureurs, non affectés, annulations, écarts bancaires) ; J2 et J3 approuvés.",
+        accountantAction: null
+      },
+      {
+        code: 'K',
+        title: "Contrôles, conservation et opérations non résolues",
+        needsAccountant: true,
+        badge: "Durée K2 à valider légalement",
+        questions: "K1 : Correction par événement distinct • K2 : Durée de conservation des pièces • K3 : Fréquence des contrôles • K4 : Registre des opérations non résolues.",
+        explanation: "Garantir que les justificatifs restent accessibles lors des audits fiscaux ou comptables et que les dossiers bloqués soient suivis.",
+        recorded: "K1 approuvé (cohérent avec D1) ; K2 propose 2 ans sous réserve de vérification légale ; contrôles quotidiens (K3) ; registre des opérations non résolues approuvé (K4).",
+        accountantAction: "Vérifier les délais légaux, fiscaux et comptables applicables (la durée de 2 ans proposée à K2 étant souvent inférieure aux obligations légales)."
+      },
+      {
+        code: 'L',
+        title: "Cas pratiques de calcul (L1 à L5)",
+        needsAccountant: false,
+        badge: "Tous les cas validés",
+        questions: "L1 : Disponible après payé + réservé • L2 : Virement incertain • L3 : Réception globale non répartie • L4 : Transfert créance assureur • L5 : Retour partiel.",
+        explanation: "Tests chiffrés confirmant que la Direction et l'équipe technique interprètent les règles de calcul exactement de la même manière.",
+        recorded: "L1 = 70 000 FCFA disponibles ; L2 = garder 40 000 FCFA réservés en attente ; L3 = 500 000 FCFA en non affecté ; L4 approuvé ; L5 = 30 000 FCFA retournés enregistrés.",
+        accountantAction: null
+      },
+      {
+        code: 'M',
+        title: "Difficultés actuelles et recommandations",
+        needsAccountant: false,
+        badge: "Besoins identifiés",
+        questions: "M1 : Difficultés actuelles • M2 : Erreurs à éviter • M3 : Règles internes obligatoires • M4 : Recommandations complémentaires.",
+        explanation: "Recueil des priorités terrain du Centre Médical GRACIAS pour orienter les bénéfices concrets de SynCAM.",
+        recorded: "Difficulté principale : suivi des paiements ; risque majeur à éviter : pertes de créances (assureurs/patients) ; aucune règle supplémentaire indiquée (« Ras »).",
+        accountantAction: null
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 10 ESSENTIAL GLOSSARY TERMS (Section 2)
+    // =========================================================================
+    const glossaryData = [
+      {
+        term: "Créance",
+        definition: "Somme que le Centre a le droit de recevoir d'une autre personne ou organisation (assureur ou patient) pour un soin déjà fourni.",
+        example: "Soins fournis de 80 000 FCFA ; l'assureur doit encore 50 000 FCFA → le Centre détient une créance de 50 000 FCFA sur l'assureur."
+      },
+      {
+        term: "Dette",
+        definition: "Somme que le Centre doit payer à quelqu'un, ou somme qu'un patient doit payer au Centre selon le contexte (toujours préciser débiteur et créancier).",
+        example: "Si le Centre doit rembourser 20 000 FCFA au patient, le Centre a une dette envers lui. Si une part d'assurance est transférée au patient, le patient devient débiteur envers le Centre."
+      },
+      {
+        term: "Contrepassation",
+        definition: "Écriture comptable distincte qui annule ou inverse l'effet d'une écriture précédente tout en conservant la trace de l'écriture originale.",
+        example: "Recette saisie à 55 000 FCFA par erreur au lieu de 50 000 FCFA : on passe une écriture corrective traçable sans effacer silencieusement la première."
+      },
+      {
+        term: "Rapprochement bancaire",
+        definition: "Comparaison entre les opérations enregistrées dans SynCAM par le Centre et celles figurant sur le relevé officiel de la banque.",
+        example: "SynCAM indique un virement de 40 000 FCFA : le relevé bancaire confirme si le compte a réellement été débité."
+      },
+      {
+        term: "Remboursement approuvé",
+        definition: "Remboursement dont le droit et le montant ont été validés par les responsables autorisés, mais dont l'argent n'a pas encore été envoyé.",
+        example: "La Direction valide un remboursement de 25 000 FCFA : il est approuvé, en attente d'exécution du virement."
+      },
+      {
+        term: "Remboursement effectué",
+        definition: "Remboursement dont le paiement réel est confirmé par des preuves bancaires suffisantes selon la procédure du Centre.",
+        example: "La banque confirme le débit et la transaction au bénéficiaire : le remboursement passe au statut effectué."
+      },
+      {
+        term: "Montant réservé",
+        definition: "Somme mise de côté dans le calcul de disponibilité pour un remboursement approuvé ou un virement en cours. Ce n'est pas encore un paiement.",
+        example: "Sur 100 000 FCFA remboursables, 30 000 FCFA sont payés et 20 000 FCFA sont réservés : ces 20 000 FCFA ne peuvent pas être promis une deuxième fois."
+      },
+      {
+        term: "Montant non affecté",
+        definition: "Somme réellement encaissée en banque, mais dont on ne connaît pas encore le détail des patients ou factures concernés.",
+        example: "Réception d'un virement global de 500 000 FCFA d'un assureur sans bordereau : enregistré en attente de répartition, sans inventer de dossiers."
+      },
+      {
+        term: "Transfert incertain",
+        definition: "Virement initié dont le résultat final n'est pas encore confirmé par la banque (en cours, réussi, rejeté ou retourné).",
+        example: "Virement de 40 000 FCFA lancé sans réponse immédiate de la banque : interdiction de relancer un second virement avant vérification."
+      },
+      {
+        term: "Écriture comptable",
+        definition: "Enregistrement formel d'une opération financière dans les comptes avec date, montant, comptes concernés et pièce justificative.",
+        example: "Encaissement d'un paiement patient enregistré avec sa référence unique, sa date, son montant et son reçu."
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (Interactive Director Decisions & Notes)
+    // =========================================================================
+    const userFeedback = {}; // key: item id (e.g. 'BD-1', 'A'), value: { decision: 'confirm'|'clarify'|null, note: '' }
+    let currentBDFilter = 'all';
+    let currentComptaFilter = 'all';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden', 'translate-y-4', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2400);
+    }
+
+    function setDecision(id, decision) {
+      if (!userFeedback[id]) userFeedback[id] = { decision: null, note: '' };
+      userFeedback[id].decision = (userFeedback[id].decision === decision) ? null : decision;
+      updateProgress();
+      renderBDCards();
+      renderComptaSections();
+      updateExportSummary();
+      showToast(userFeedback[id].decision === 'confirm' ? `${id} marqué comme confirmé` : userFeedback[id].decision === 'clarify' ? `${id} marqué à clarifier` : `Statut réinitialisé pour ${id}`);
+    }
+
+    function setNote(id, value) {
+      if (!userFeedback[id]) userFeedback[id] = { decision: null, note: '' };
+      userFeedback[id].note = value;
+      updateProgress();
+      updateExportSummary();
+    }
+
+    function updateProgress() {
+      const totalItems = bdData.length + comptaData.length; // 9 + 13 = 22
+      let reviewedCount = 0;
+      Object.values(userFeedback).forEach(entry => {
+        if (entry.decision || (entry.note && entry.note.trim().length > 0)) {
+          reviewedCount++;
+        }
+      });
+      const pct = Math.round((reviewedCount / totalItems) * 100);
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-text').textContent = `${reviewedCount} / ${totalItems}`;
+    }
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      const tabs = ['overview', 'bd', 'compta', 'export'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      if (tabName === 'export') updateExportSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // RENDER BD CARDS (TAB 2)
+    // =========================================================================
+    function filterBD(type) {
+      currentBDFilter = type;
+      ['all', 'clarify', 'aligned'].forEach(f => {
+        const btn = document.getElementById(`bd-filter-${f}`);
+        if (f === type) {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white';
+        } else if (f === 'clarify') {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        } else if (f === 'aligned') {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700';
+        }
+      });
+      renderBDCards();
+    }
+
+    function renderBDCards() {
+      const container = document.getElementById('bd-cards-container');
+      const filtered = bdData.filter(item => currentBDFilter === 'all' || item.statusType === currentBDFilter);
+
+      container.innerHTML = filtered.map(item => {
+        const fb = userFeedback[item.id] || { decision: null, note: '' };
+        const badgeClass = item.statusType === 'clarify'
+          ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow card-hover print-break">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold tracking-wide">${item.id}</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">${item.title}</h3>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${badgeClass} self-start sm:self-auto">
+                ${item.statusLabel}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-4">
+              <div class="lg:col-span-7 space-y-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">En français simple</div>
+                  <p class="text-sm text-slate-700 leading-relaxed">${item.plainMeaning}</p>
+                </div>
+
+                <div class="bg-teal-50/70 border border-teal-200/80 rounded-xl p-3.5">
+                  <div class="text-xs font-bold text-teal-900 mb-1">Exemple concret au Centre GRACIAS</div>
+                  <p class="text-xs sm:text-sm text-teal-950/90 leading-relaxed">${item.example}</p>
+                </div>
+
+                <div class="text-xs text-slate-500">
+                  <strong class="text-slate-700">Pourquoi cela compte pour SynCAM :</strong> ${item.whyItMatters}
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                <div class="space-y-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Réponse enregistrée le 04/12/2026</div>
+                  <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.recordedResponse}</p>
+                  ${item.clarificationNote ? `
+                    <div class="mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                      <strong>Point à clarifier :</strong> ${item.clarificationNote}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Interactive Director Action Box -->
+                <div class="pt-3 border-t border-slate-200 space-y-2.5 no-print">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Votre position (Directrice) :</div>
+                  <div class="flex gap-2">
+                    <button onclick="setDecision('${item.id}', 'confirm')" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold border transition ${fb.decision === 'confirm' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50'}">
+                      ✓ Je confirme
+                    </button>
+                    <button onclick="setDecision('${item.id}', 'clarify')" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold border transition ${fb.decision === 'clarify' ? 'bg-amber-600 text-white border-amber-600 shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}">
+                      ? À clarifier
+                    </button>
+                  </div>
+                  <input type="text" value="${(fb.note || '').replace(/"/g, '&quot;')}" oninput="setNote('${item.id}', this.value)" placeholder="Ajouter une instruction ou précision..." class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // RENDER COMPTA SECTIONS (TAB 3)
+    // =========================================================================
+    function setComptaFilter(filter) {
+      currentComptaFilter = filter;
+      ['all', 'accountant', 'ok'].forEach(f => {
+        const btn = document.getElementById(`c-filter-${f}`);
+        if (f === filter) {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white';
+        } else if (f === 'accountant') {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        }
+      });
+      renderComptaSections();
+    }
+
+    function renderComptaSections() {
+      const container = document.getElementById('compta-cards-container');
+      const query = (document.getElementById('compta-search').value || '').toLowerCase().trim();
+
+      const filtered = comptaData.filter(sec => {
+        const matchFilter = currentComptaFilter === 'all'
+          || (currentComptaFilter === 'accountant' && sec.needsAccountant)
+          || (currentComptaFilter === 'ok' && !sec.needsAccountant);
+        const matchText = !query
+          || sec.title.toLowerCase().includes(query)
+          || sec.code.toLowerCase().includes(query)
+          || sec.explanation.toLowerCase().includes(query)
+          || sec.recorded.toLowerCase().includes(query)
+          || (sec.accountantAction && sec.accountantAction.toLowerCase().includes(query));
+        return matchFilter && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Aucune section ne correspond à votre recherche.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(sec => {
+        const fb = userFeedback[sec.code] || { decision: null, note: '' };
+        const badgeStyle = sec.needsAccountant
+          ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow print-break">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3.5 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">${sec.code}</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">${sec.title}</h3>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border ${badgeStyle} self-start sm:self-auto">
+                ${sec.badge}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-4">
+              <div class="lg:col-span-7 space-y-3">
+                <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                  <strong class="text-slate-700">Périmètre :</strong> ${sec.questions}
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">Ce qu'il faut retenir</div>
+                  <p class="text-sm text-slate-700 leading-relaxed">${sec.explanation}</p>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Réponses enregistrées (10/12/2026)</div>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${sec.recorded}</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                ${sec.accountantAction ? `
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
+                    <div class="font-bold text-amber-800 uppercase tracking-wider text-[11px]">Confirmation comptable requise :</div>
+                    <p class="leading-relaxed">${sec.accountantAction}</p>
+                  </div>
+                ` : `
+                  <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-900">
+                    <strong>Statut :</strong> Les réponses enregistrées sont cohérentes et exploitables pour la suite.
+                  </div>
+                `}
+
+                <div class="pt-2 border-t border-slate-200 space-y-2 no-print">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Annotation Direction :</div>
+                  <div class="flex gap-2">
+                    <button onclick="setDecision('${sec.code}', 'confirm')" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border transition ${fb.decision === 'confirm' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50'}">
+                      ✓ Vu / Validé
+                    </button>
+                    <button onclick="setDecision('${sec.code}', 'clarify')" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border transition ${fb.decision === 'clarify' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}">
+                      → Demander au comptable
+                    </button>
+                  </div>
+                  <input type="text" value="${(fb.note || '').replace(/"/g, '&quot;')}" oninput="setNote('${sec.code}', this.value)" placeholder="Note pour le comptable ou le développeur..." class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // REFUND SIMULATOR LOGIC
+    // =========================================================================
+    function formatFCFA(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+    }
+
+    function applySimulatorPreset(preset) {
+      const paidEl = document.getElementById('sim-paid');
+      const rightEl = document.getElementById('sim-right');
+      const doneEl = document.getElementById('sim-done');
+      const resEl = document.getElementById('sim-reserved');
+
+      if (preset === 'doc') {
+        paidEl.value = 150000; rightEl.value = 100000; doneEl.value = 30000; resEl.value = 20000;
+      } else if (preset === 'L1') {
+        paidEl.value = 150000; rightEl.value = 100000; doneEl.value = 10000; resEl.value = 20000;
+      } else if (preset === 'L2') {
+        paidEl.value = 80000; rightEl.value = 40000; doneEl.value = 0; resEl.value = 40000;
+      }
+      updateSimulator();
+      showToast('Scénario chiffré chargé');
+    }
+
+    function updateSimulator() {
+      const paid = parseInt(document.getElementById('sim-paid').value, 10) || 0;
+      const right = parseInt(document.getElementById('sim-right').value, 10) || 0;
+      const done = parseInt(document.getElementById('sim-done').value, 10) || 0;
+      const reserved = parseInt(document.getElementById('sim-reserved').value, 10) || 0;
+
+      document.getElementById('sim-paid-val').textContent = formatFCFA(paid);
+      document.getElementById('sim-right-val').textContent = formatFCFA(right);
+      document.getElementById('sim-done-val').textContent = formatFCFA(done);
+      document.getElementById('sim-reserved-val').textContent = formatFCFA(reserved);
+
+      const available = Math.max(0, right - done - reserved);
+      const isOver = (done + reserved) > right;
+
+      const availEl = document.getElementById('sim-available');
+      availEl.textContent = isOver ? '0 FCFA (Dépassement !)' : formatFCFA(available);
+      availEl.className = isOver ? 'text-xl sm:text-2xl font-extrabold text-rose-400' : 'text-2xl sm:text-3xl font-extrabold text-teal-400';
+
+      const base = Math.max(right, 1);
+      const pctDone = Math.min(100, (done / base) * 100);
+      const pctRes = Math.min(100 - pctDone, (reserved / base) * 100);
+      const pctAvail = Math.max(0, 100 - pctDone - pctRes);
+
+      document.getElementById('bar-done').style.width = `${pctDone}%`;
+      document.getElementById('bar-reserved').style.width = `${pctRes}%`;
+      document.getElementById('bar-avail').style.width = `${pctAvail}%`;
+
+      const expEl = document.getElementById('sim-explanation');
+      if (isOver) {
+        expEl.innerHTML = `<span class="text-rose-300 font-semibold">Alerte de contrôle :</span> La somme déjà payée (${formatFCFA(done)}) + réservée (${formatFCFA(reserved)}) dépasse le droit validé (${formatFCFA(right)}). SynCAM bloque tout nouveau remboursement.`;
+      } else {
+        expEl.innerHTML = `Formule : ${formatFCFA(right)} − ${formatFCFA(done)} − ${formatFCFA(reserved)} = <strong class="text-teal-300">${formatFCFA(available)}</strong>. Les ${formatFCFA(reserved)} réservés restent bloqués en contrôle interne pour éviter de promettre deux fois la même somme.`;
+      }
+    }
+
+    // =========================================================================
+    // GLOSSARY & EXPORT SUMMARY (TAB 4)
+    // =========================================================================
+    function renderGlossary() {
+      const grid = document.getElementById('glossary-grid');
+      const query = (document.getElementById('glossary-search').value || '').toLowerCase().trim();
+
+      const filtered = glossaryData.filter(g =>
+        !query || g.term.toLowerCase().includes(query) || g.definition.toLowerCase().includes(query) || g.example.toLowerCase().includes(query)
+      );
+
+      grid.innerHTML = filtered.map(g => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+            <h3 class="text-base font-bold text-slate-900">${g.term}</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${g.definition}</p>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs text-slate-600 leading-relaxed">
+            <strong class="text-slate-800">Exemple :</strong> ${g.example}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateExportSummary() {
+      const lines = [];
+      lines.push("COMPTE-RENDU DE VALIDATION — SYNTÈSE EXÉCUTIVE SYNCAM");
+      lines.push("Établissement : Centre Médical GRACIAS");
+      lines.push("Direction : Mme Mbienda Ngoupeyou epse Thiam Huguette Sireille");
+      lines.push("====================================================================");
+      lines.push("");
+      lines.push("1. DÉCISIONS DE LA DIRECTION (BD-1 à BD-9)");
+
+      bdData.forEach(item => {
+        const fb = userFeedback[item.id] || {};
+        const statusStr = fb.decision === 'confirm'
+          ? '[CONFIRMÉ PAR LA DIRECTION]'
+          : fb.decision === 'clarify'
+            ? '[À CLARIFIER AVANT DÉVELOPPEMENT]'
+            : (item.statusType === 'clarify' ? '[EN ATTENTE DE CLARIFICATION]' : '[ALIGNÉ]');
+        lines.push(`- ${item.id} (${item.title}) : ${statusStr}`);
+        if (fb.note && fb.note.trim()) {
+          lines.push(`  > Note Direction : ${fb.note.trim()}`);
+        }
+      });
+
+      lines.push("");
+      lines.push("2. POINTS COMPTABLES & FINANCIERS (SECTIONS A à M)");
+      comptaData.forEach(sec => {
+        const fb = userFeedback[sec.code] || {};
+        if (fb.decision || (fb.note && fb.note.trim()) || sec.needsAccountant) {
+          const tag = fb.decision === 'confirm'
+            ? '[VU / VALIDÉ]'
+            : fb.decision === 'clarify'
+              ? '[TRANSMIS AU COMPTABLE]'
+              : '[CONFIRMATION COMPTABLE REQUISE]';
+          lines.push(`- Section ${sec.code} (${sec.title}) : ${tag}`);
+          if (fb.note && fb.note.trim()) {
+            lines.push(`  > Note Direction : ${fb.note.trim()}`);
+          }
+        }
+      });
+
+      lines.push("");
+      lines.push("3. RAPPEL GÉNÉRAL");
+      lines.push("- Aucune réponse laissée vide ne vaut approbation automatique.");
+      lines.push("- L'intégration bancaire automatique n'est pas incluse ; le suivi repose sur un contrôle manuel sur pièces justificatives.");
+
+      document.getElementById('export-preview-box').value = lines.join('\n');
+    }
+
+    function copySummaryToClipboard() {
+      const box = document.getElementById('export-preview-box');
+      box.select();
+      box.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Compte-rendu copié dans le presse-papiers !');
+      } catch (err) {
+        showToast('Sélectionnez le texte et appuyez sur Ctrl+C pour copier.');
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBDCards();
+      renderComptaSections();
+      renderGlossary();
+      updateSimulator();
+      updateExportSummary();
+    });
+  </script>
+</body>
+</html>
